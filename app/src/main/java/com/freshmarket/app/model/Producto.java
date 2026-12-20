@@ -1,4 +1,7 @@
+
 package com.freshmarket.app.model;
+
+import com.google.gson.annotations.SerializedName;
 
 public class Producto {
 
@@ -8,11 +11,14 @@ public class Producto {
     private String categoria;
     private double precio;
     private int stock;
+
+    @SerializedName("imagen_url")
     private String imagenUrl;
 
     public Producto(int id, String nombre, String descripcion,
                     String categoria, double precio, int stock,
                     String imagenUrl) {
+
         this.id = id;
         this.nombre = nombre;
         this.descripcion = descripcion;
@@ -52,5 +58,9 @@ public class Producto {
 
     public void setStock(int stock) {
         this.stock = stock;
+    }
+
+    public void setImagenUrl(String imagenUrl) {
+        this.imagenUrl = imagenUrl;
     }
 }

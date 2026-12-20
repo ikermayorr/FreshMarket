@@ -1,15 +1,22 @@
 
 package com.freshmarket.app.ui.fragments;
 
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -17,13 +24,26 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.freshmarket.app.R;
 import com.freshmarket.app.database.CarritoDAO;
 import com.freshmarket.app.model.Producto;
+import com.freshmarket.app.model.ProductosResponse;
+import com.freshmarket.app.network.RetrofitClient;
 import com.freshmarket.app.ui.adapters.ProductoAdapter;
 import com.google.android.material.textfield.TextInputEditText;
 
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+
 public class CatalogoFragment extends Fragment {
+
+    private static final String TAG = "FRESHMARKET";
+
+    private static final String PERMISO_RED_LOCAL =
+            "android.permission.ACCESS_LOCAL_NETWORK";
 
     private RecyclerView rvProductos;
     private TextInputEditText edtBuscarProducto;
@@ -33,64 +53,51 @@ public class CatalogoFragment extends Fragment {
 
     private final List<Producto> listaProductos = new ArrayList<>();
 
+    private Call<ProductosResponse> llamadaProductos;
+
+    private final ActivityResultLauncher<String> solicitarPermisoRedLocal =
+            registerForActivityResult(
+                    new ActivityResultContracts.RequestPermission(),
+                    concedido -> {
+
+                        if (concedido) {
+                            Log.d(TAG, "Permiso de red local concedido");
+                            iniciarCargaCatalogo();
+                        } else {
+                            Log.e(TAG, "Permiso de red local denegado");
+
+                            if (isAdded()) {
+                                Toast.makeText(
+                                        requireContext(),
+                                        "Necesitas permitir el acceso a la red local para cargar los productos",
+                                        Toast.LENGTH_LONG
+                                ).show();
+                            }
+                        }
+                    }
+            );
+
     @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater,
-                             @Nullable ViewGroup container,
-                             @Nullable Bundle savedInstanceState) {
+    public View onCreateView(
+            @NonNull LayoutInflater inflater,
+            @Nullable ViewGroup container,
+            @Nullable Bundle savedInstanceState) {
 
-        View vista = inflater.inflate(R.layout.fragment_catalogo, container, false);
+        View vista = inflater.inflate(
+                R.layout.fragment_catalogo,
+                container,
+                false
+        );
 
         rvProductos = vista.findViewById(R.id.rvProductos);
         edtBuscarProducto = vista.findViewById(R.id.edtBuscarProducto);
 
         carritoDAO = new CarritoDAO(requireContext());
 
-        cargarProductosPrueba();
-        configurarRecyclerView();
-        configurarBuscador();
-
-        return vista;
-    }
-
-    private void cargarProductosPrueba() {
-
-        listaProductos.clear();
-
-        listaProductos.add(new Producto(
-                1, "Manzanas", "Manzanas frescas", "Fruta",
-                2.49, 30, ""
-        ));
-
-        listaProductos.add(new Producto(
-                2, "Plátanos", "Plátanos naturales", "Fruta",
-                1.89, 25, ""
-        ));
-
-        listaProductos.add(new Producto(
-                3, "Leche entera", "Leche de vaca", "Lácteos",
-                1.15, 40, ""
-        ));
-
-        listaProductos.add(new Producto(
-                4, "Huevos", "Docena de huevos", "Huevos",
-                2.75, 20, ""
-        ));
-
-        listaProductos.add(new Producto(
-                5, "Pan integral", "Pan recién hecho", "Panadería",
-                1.60, 15, ""
-        ));
-
-        listaProductos.add(new Producto(
-                6, "Aguacates", "Aguacates frescos", "Fruta",
-                3.20, 12, ""
-        ));
-    }
-
-    private void configurarRecyclerView() {
-
-        rvProductos.setLayoutManager(new LinearLayoutManager(requireContext()));
+        rvProductos.setLayoutManager(
+                new LinearLayoutManager(requireContext())
+        );
 
         productoAdapter = new ProductoAdapter(
                 requireContext(),
@@ -99,6 +106,189 @@ public class CatalogoFragment extends Fragment {
         );
 
         rvProductos.setAdapter(productoAdapter);
+
+        configurarBuscador();
+
+        comprobarPermisoRedLocal();
+
+        return vista;
+    }
+
+    private void comprobarPermisoRedLocal() {
+
+        if (Build.VERSION.SDK_INT >= 37) {
+
+            int resultado = ContextCompat.checkSelfPermission(
+                    requireContext(),
+                    PERMISO_RED_LOCAL
+            );
+
+            if (resultado == PackageManager.PERMISSION_GRANTED) {
+
+                Log.d(TAG, "Permiso de red local ya concedido");
+                iniciarCargaCatalogo();
+
+            } else {
+
+                Log.d(TAG, "Solicitando permiso de red local");
+
+                solicitarPermisoRedLocal.launch(PERMISO_RED_LOCAL);
+            }
+
+        } else {
+
+            iniciarCargaCatalogo();
+        }
+    }
+
+    private void iniciarCargaCatalogo() {
+
+        if (!isAdded()) {
+            return;
+        }
+
+        Log.d(TAG, "Iniciando conexión con FreshMarket API");
+
+        probarConexion();
+        cargarProductosDesdeAPI();
+    }
+
+    private void probarConexion() {
+
+        new Thread(() -> {
+
+            HttpURLConnection conexion = null;
+
+            try {
+
+                URL url = new URL(
+                        "http://10.0.2.2/freshmarket_api/api/productos.php"
+                );
+
+                conexion = (HttpURLConnection) url.openConnection();
+
+                conexion.setRequestMethod("GET");
+                conexion.setConnectTimeout(15000);
+                conexion.setReadTimeout(15000);
+
+                int codigo = conexion.getResponseCode();
+
+                Log.d(TAG, "PRUEBA DIRECTA HTTP: " + codigo);
+
+            } catch (Exception e) {
+
+                Log.e(TAG, "ERROR PRUEBA DIRECTA", e);
+
+            } finally {
+
+                if (conexion != null) {
+                    conexion.disconnect();
+                }
+            }
+
+        }).start();
+    }
+
+    private void cargarProductosDesdeAPI() {
+
+        Log.d(TAG, "Iniciando petición Retrofit");
+
+        llamadaProductos = RetrofitClient
+                .getApiService()
+                .obtenerProductos();
+
+        llamadaProductos.enqueue(new Callback<ProductosResponse>() {
+
+            @Override
+            public void onResponse(
+                    @NonNull Call<ProductosResponse> call,
+                    @NonNull Response<ProductosResponse> response) {
+
+                Log.d(TAG, "Código HTTP: " + response.code());
+
+                if (!isAdded()) {
+                    return;
+                }
+
+                if (!response.isSuccessful()) {
+
+                    Log.e(TAG, "Error HTTP: " + response.code());
+
+                    Toast.makeText(
+                            requireContext(),
+                            "Error HTTP: " + response.code(),
+                            Toast.LENGTH_LONG
+                    ).show();
+
+                    return;
+                }
+
+                if (response.body() == null) {
+
+                    Log.e(TAG, "Respuesta vacía del servidor");
+
+                    Toast.makeText(
+                            requireContext(),
+                            "Respuesta vacía del servidor",
+                            Toast.LENGTH_LONG
+                    ).show();
+
+                    return;
+                }
+
+                List<Producto> recibidos =
+                        response.body().getProductos();
+
+                if (recibidos == null) {
+
+                    Log.e(TAG, "La lista de productos es NULL");
+
+                    Toast.makeText(
+                            requireContext(),
+                            "No se encuentra la lista de productos",
+                            Toast.LENGTH_LONG
+                    ).show();
+
+                    return;
+                }
+
+                Log.d(
+                        TAG,
+                        "Productos recibidos: " + recibidos.size()
+                );
+
+                listaProductos.clear();
+                listaProductos.addAll(recibidos);
+
+                productoAdapter.actualizarLista(listaProductos);
+
+                Log.d(TAG, "Adaptador actualizado correctamente");
+
+                Toast.makeText(
+                        requireContext(),
+                        "Productos recibidos: " + recibidos.size(),
+                        Toast.LENGTH_LONG
+                ).show();
+            }
+
+            @Override
+            public void onFailure(
+                    @NonNull Call<ProductosResponse> call,
+                    @NonNull Throwable t) {
+
+                Log.e(TAG, "Error en la petición Retrofit", t);
+
+                if (!isAdded() || call.isCanceled()) {
+                    return;
+                }
+
+                Toast.makeText(
+                        requireContext(),
+                        "Error Retrofit: " + t.getMessage(),
+                        Toast.LENGTH_LONG
+                ).show();
+            }
+        });
     }
 
     private void configurarBuscador() {
@@ -106,15 +296,23 @@ public class CatalogoFragment extends Fragment {
         edtBuscarProducto.addTextChangedListener(new TextWatcher() {
 
             @Override
-            public void beforeTextChanged(CharSequence s, int start,
-                                          int count, int after) {
+            public void beforeTextChanged(
+                    CharSequence s,
+                    int start,
+                    int count,
+                    int after) {
             }
 
             @Override
-            public void onTextChanged(CharSequence s, int start,
-                                      int before, int count) {
+            public void onTextChanged(
+                    CharSequence s,
+                    int start,
+                    int before,
+                    int count) {
 
-                String busqueda = s.toString().toLowerCase().trim();
+                String busqueda = s.toString()
+                        .toLowerCase()
+                        .trim();
 
                 List<Producto> resultados = new ArrayList<>();
 
@@ -128,11 +326,26 @@ public class CatalogoFragment extends Fragment {
                 }
 
                 productoAdapter.actualizarLista(resultados);
+
+                Log.d(
+                        TAG,
+                        "Resultados de búsqueda: " + resultados.size()
+                );
             }
 
             @Override
             public void afterTextChanged(Editable s) {
             }
         });
+    }
+
+    @Override
+    public void onDestroyView() {
+
+        if (llamadaProductos != null) {
+            llamadaProductos.cancel();
+        }
+
+        super.onDestroyView();
     }
 }
