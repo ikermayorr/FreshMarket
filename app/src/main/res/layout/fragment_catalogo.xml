@@ -83,6 +83,14 @@
                 android:checkable="true" />
 
             <com.google.android.material.chip.Chip
+                android:id="@+id/chipVerduras"
+                style="@style/Widget.MaterialComponents.Chip.Choice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Verduras"
+                android:checkable="true" />
+
+            <com.google.android.material.chip.Chip
                 android:id="@+id/chipLacteos"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
@@ -106,6 +114,22 @@
                 android:text="Panadería"
                 android:checkable="true" />
 
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipBebidas"
+                style="@style/Widget.MaterialComponents.Chip.Choice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Bebidas"
+                android:checkable="true" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipDespensa"
+                style="@style/Widget.MaterialComponents.Chip.Choice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Despensa"
+                android:checkable="true" />
+
         </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
 
@@ -120,5 +144,16 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
+
+    <ProgressBar
+        android:id="@+id/progressCatalogo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        android:elevation="8dp"
+        app:layout_constraintTop_toTopOf="@id/rvProductos"
+        app:layout_constraintBottom_toBottomOf="@id/rvProductos"
+        app:layout_constraintStart_toStartOf="@id/rvProductos"
+        app:layout_constraintEnd_toEndOf="@id/rvProductos" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

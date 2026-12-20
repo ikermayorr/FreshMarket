@@ -10,6 +10,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -31,8 +32,6 @@ import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.textfield.TextInputEditText;
 
-import java.net.HttpURLConnection;
-import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -49,6 +48,7 @@ public class CatalogoFragment extends Fragment {
             "android.permission.ACCESS_LOCAL_NETWORK";
 
     private RecyclerView rvProductos;
+    private ProgressBar progressCatalogo;
     private TextInputEditText edtBuscarProducto;
     private ChipGroup chipGroupCategorias;
 
@@ -76,7 +76,7 @@ public class CatalogoFragment extends Fragment {
                             if (isAdded()) {
                                 Toast.makeText(
                                         requireContext(),
-                                        "Necesitas permitir el acceso a la red local para cargar los productos",
+                                        "Necesitas permitir el acceso a la red local para cargar los productos.",
                                         Toast.LENGTH_LONG
                                 ).show();
                             }
@@ -98,6 +98,7 @@ public class CatalogoFragment extends Fragment {
         );
 
         rvProductos = vista.findViewById(R.id.rvProductos);
+        progressCatalogo = vista.findViewById(R.id.progressCatalogo);
         edtBuscarProducto = vista.findViewById(R.id.edtBuscarProducto);
         chipGroupCategorias = vista.findViewById(R.id.chipGroupCategorias);
 
@@ -158,49 +159,18 @@ public class CatalogoFragment extends Fragment {
 
         Log.d(TAG, "Iniciando conexión con FreshMarket API");
 
-        probarConexion();
         cargarProductosDesdeAPI();
-    }
-
-    private void probarConexion() {
-
-        new Thread(() -> {
-
-            HttpURLConnection conexion = null;
-
-            try {
-
-                URL url = new URL(
-                        "http://10.0.2.2/freshmarket_api/api/productos.php"
-                );
-
-                conexion = (HttpURLConnection) url.openConnection();
-
-                conexion.setRequestMethod("GET");
-                conexion.setConnectTimeout(15000);
-                conexion.setReadTimeout(15000);
-
-                int codigo = conexion.getResponseCode();
-
-                Log.d(TAG, "PRUEBA DIRECTA HTTP: " + codigo);
-
-            } catch (Exception e) {
-
-                Log.e(TAG, "ERROR PRUEBA DIRECTA", e);
-
-            } finally {
-
-                if (conexion != null) {
-                    conexion.disconnect();
-                }
-            }
-
-        }).start();
     }
 
     private void cargarProductosDesdeAPI() {
 
+        if (!isAdded()) {
+            return;
+        }
+
         Log.d(TAG, "Iniciando petición Retrofit");
+
+        progressCatalogo.setVisibility(View.VISIBLE);
 
         llamadaProductos = RetrofitClient
                 .getApiService()
@@ -219,13 +189,16 @@ public class CatalogoFragment extends Fragment {
                     return;
                 }
 
+                progressCatalogo.setVisibility(View.GONE);
+
                 if (!response.isSuccessful()) {
 
                     Log.e(TAG, "Error HTTP: " + response.code());
 
                     Toast.makeText(
                             requireContext(),
-                            "Error HTTP: " + response.code(),
+                            "No se han podido cargar los productos. Error del servidor: "
+                                    + response.code(),
                             Toast.LENGTH_LONG
                     ).show();
 
@@ -238,7 +211,7 @@ public class CatalogoFragment extends Fragment {
 
                     Toast.makeText(
                             requireContext(),
-                            "Respuesta vacía del servidor",
+                            "El servidor ha enviado una respuesta vacía.",
                             Toast.LENGTH_LONG
                     ).show();
 
@@ -254,7 +227,7 @@ public class CatalogoFragment extends Fragment {
 
                     Toast.makeText(
                             requireContext(),
-                            "No se encuentra la lista de productos",
+                            "No se ha podido obtener la lista de productos.",
                             Toast.LENGTH_LONG
                     ).show();
 
@@ -272,8 +245,8 @@ public class CatalogoFragment extends Fragment {
 
                 Toast.makeText(
                         requireContext(),
-                        "Productos recibidos: " + recibidos.size(),
-                        Toast.LENGTH_LONG
+                        "Catálogo actualizado: " + recibidos.size() + " productos.",
+                        Toast.LENGTH_SHORT
                 ).show();
             }
 
@@ -288,9 +261,11 @@ public class CatalogoFragment extends Fragment {
                     return;
                 }
 
+                progressCatalogo.setVisibility(View.GONE);
+
                 Toast.makeText(
                         requireContext(),
-                        "Error Retrofit: " + t.getMessage(),
+                        "No se ha podido conectar con FreshMarket. Comprueba que XAMPP esté iniciado y vuelve a intentarlo.",
                         Toast.LENGTH_LONG
                 ).show();
             }
@@ -344,6 +319,9 @@ public class CatalogoFragment extends Fragment {
                         if (id == R.id.chipFruta) {
                             categoriaSeleccionada = "Fruta";
 
+                        } else if (id == R.id.chipVerduras) {
+                            categoriaSeleccionada = "Verduras";
+
                         } else if (id == R.id.chipLacteos) {
                             categoriaSeleccionada = "Lácteos";
 
@@ -352,6 +330,12 @@ public class CatalogoFragment extends Fragment {
 
                         } else if (id == R.id.chipPanaderia) {
                             categoriaSeleccionada = "Panadería";
+
+                        } else if (id == R.id.chipBebidas) {
+                            categoriaSeleccionada = "Bebidas";
+
+                        } else if (id == R.id.chipDespensa) {
+                            categoriaSeleccionada = "Despensa";
 
                         } else {
                             categoriaSeleccionada = "Todas";

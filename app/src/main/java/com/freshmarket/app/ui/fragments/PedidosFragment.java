@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.freshmarket.app.R;
+import com.freshmarket.app.model.LineaPedido;
 import com.freshmarket.app.model.Pedido;
 import com.freshmarket.app.model.PedidosResponse;
 import com.freshmarket.app.network.ApiService;
@@ -23,6 +24,7 @@ import com.freshmarket.app.network.RetrofitClient;
 import com.freshmarket.app.ui.adapters.PedidoAdapter;
 
 import java.util.List;
+import java.util.Locale;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -117,17 +119,82 @@ public class PedidosFragment extends Fragment {
 
     private void mostrarDetallePedido(Pedido pedido) {
 
-        String detalle =
-                "Pedido #" + pedido.getId() +
-                        "\n\nCliente: " + pedido.getClienteNombre() +
-                        "\nDirección: " + pedido.getDireccion() +
-                        "\nFecha: " + pedido.getFechaPedido() +
-                        "\nArtículos: " + pedido.getNumeroArticulos() +
-                        "\nTotal: " + String.format("%.2f €", pedido.getTotal());
+        StringBuilder detalle = new StringBuilder();
+
+        detalle.append("Pedido #").append(pedido.getId());
+
+        detalle.append("\nCliente: ")
+                .append(pedido.getClienteNombre());
+
+        detalle.append("\nDirección: ")
+                .append(pedido.getDireccion());
+
+        detalle.append("\nFecha: ")
+                .append(pedido.getFechaPedido());
+
+        detalle.append("\nArtículos: ")
+                .append(pedido.getNumeroArticulos());
+
+        detalle.append("\n\nPRODUCTOS\n");
+
+        List<LineaPedido> items = pedido.getItems();
+
+        if (items != null && !items.isEmpty()) {
+
+            for (LineaPedido item : items) {
+
+                detalle.append("\n")
+                        .append(item.getNombreProducto());
+
+                detalle.append("\n")
+                        .append(item.getCantidad())
+                        .append(" x ")
+                        .append(String.format(
+                                Locale.getDefault(),
+                                "%.2f €",
+                                item.getPrecioUnitario()
+                        ));
+
+                detalle.append(" = ")
+                        .append(String.format(
+                                Locale.getDefault(),
+                                "%.2f €",
+                                item.getSubtotal()
+                        ));
+
+                detalle.append("\n");
+            }
+
+        } else {
+            detalle.append("\nNo hay productos disponibles.");
+        }
+
+        detalle.append("\n--------------------------");
+
+        detalle.append("\nBase imponible: ")
+                .append(String.format(
+                        Locale.getDefault(),
+                        "%.2f €",
+                        pedido.getBaseImponible()
+                ));
+
+        detalle.append("\nIVA (10%): ")
+                .append(String.format(
+                        Locale.getDefault(),
+                        "%.2f €",
+                        pedido.getIva()
+                ));
+
+        detalle.append("\n\nTOTAL: ")
+                .append(String.format(
+                        Locale.getDefault(),
+                        "%.2f €",
+                        pedido.getTotal()
+                ));
 
         new AlertDialog.Builder(requireContext())
                 .setTitle("Detalle del pedido")
-                .setMessage(detalle)
+                .setMessage(detalle.toString())
                 .setPositiveButton("Cerrar", null)
                 .show();
     }

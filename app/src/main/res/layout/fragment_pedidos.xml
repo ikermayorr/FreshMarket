@@ -1,4 +1,5 @@
 
+
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -7,9 +8,10 @@
     android:background="#F7F7F7">
 
     <TextView
+        android:id="@+id/txtTituloPedidos"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Mis pedidos"
+        android:text="@string/titulo_pedidos"
         android:textSize="26sp"
         android:textStyle="bold"
         android:textColor="#222222"
@@ -26,7 +28,7 @@
         android:id="@+id/txtEstadoPedidos"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Cargando pedidos..."
+        android:text="@string/cargando_pedidos"
         android:gravity="center"
         android:padding="16dp"
         android:visibility="gone"/>

@@ -18,6 +18,7 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.freshmarket.app.MainActivity;
 import com.freshmarket.app.R;
 import com.freshmarket.app.database.CarritoDAO;
 import com.freshmarket.app.model.ItemCarrito;
@@ -95,9 +96,15 @@ public class CarritoFragment extends Fragment {
 
     private void actualizarCarrito() {
 
+        if (carritoDAO == null || carritoAdapter == null) {
+            return;
+        }
+
+        // Recargar productos desde SQLite
         List<ItemCarrito> productos = carritoDAO.obtenerCarrito();
         carritoAdapter.actualizarLista(productos);
 
+        // Calcular importes
         double baseImponible = carritoDAO.calcularSubtotal();
         double iva = baseImponible * 0.10;
         double total = baseImponible + iva;
@@ -112,6 +119,11 @@ public class CarritoFragment extends Fragment {
                 "Total: %.2f €", total));
 
         btnConfirmarPedido.setEnabled(!productos.isEmpty());
+
+        // Actualizar contador del carrito en MainActivity
+        if (getActivity() instanceof MainActivity) {
+            ((MainActivity) getActivity()).actualizarBadgeCarrito();
+        }
     }
 
     private void mostrarFormularioPedido() {

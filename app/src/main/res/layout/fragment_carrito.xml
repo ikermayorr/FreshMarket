@@ -1,4 +1,5 @@
 
+
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -11,7 +12,7 @@
         android:id="@+id/txtTituloCarrito"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="Mi carrito"
+        android:text="@string/titulo_carrito"
         android:textSize="26sp"
         android:textStyle="bold"
         android:textColor="#263238"
@@ -23,7 +24,7 @@
         android:id="@+id/txtSubtituloCarrito"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="Revisa tus productos antes de comprar"
+        android:text="@string/subtitulo_carrito"
         android:textSize="14sp"
         android:textColor="#757575"
         android:layout_marginTop="4dp"
@@ -59,7 +60,7 @@
             android:id="@+id/txtBaseImponible"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Base imponible: 0,00 €"
+            android:text="@string/base_imponible_inicial"
             android:textSize="14sp"
             android:textColor="#424242" />
 
@@ -67,7 +68,7 @@
             android:id="@+id/txtIva"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="IVA (10%): 0,00 €"
+            android:text="@string/iva_inicial"
             android:textSize="14sp"
             android:textColor="#424242"
             android:layout_marginTop="6dp" />
@@ -76,7 +77,7 @@
             android:id="@+id/txtTotal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Total: 0,00 €"
+            android:text="@string/total_inicial"
             android:textSize="21sp"
             android:textStyle="bold"
             android:textColor="#263238"
@@ -86,7 +87,7 @@
             android:id="@+id/btnConfirmarPedido"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Confirmar pedido"
+            android:text="@string/confirmar_pedido"
             android:textAllCaps="false"
             android:layout_marginTop="12dp"
             app:cornerRadius="10dp" />

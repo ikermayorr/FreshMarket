@@ -1,3 +1,124 @@
+
 <resources>
+
+    <!-- Aplicación y navegación -->
     <string name="app_name">FreshMarket</string>
+    <string name="menu_catalogo">Catálogo</string>
+    <string name="menu_carrito">Carrito</string>
+    <string name="menu_pedidos">Pedidos</string>
+    <string name="menu_favoritos">Favoritos</string>
+
+    <!-- Catálogo -->
+    <string name="titulo_catalogo">FreshMarket</string>
+    <string name="subtitulo_catalogo">Todo lo que necesitas, fresco y cerca.</string>
+    <string name="buscar_productos">Buscar productos...</string>
+    <string name="productos_recibidos">Productos recibidos: %1$d</string>
+    <string name="catalogo_actualizado">Catálogo actualizado: %1$d productos.</string>
+
+    <!-- Categorías -->
+    <string name="categoria_todas">Todas</string>
+    <string name="categoria_fruta">Fruta</string>
+    <string name="categoria_verduras">Verduras</string>
+    <string name="categoria_lacteos">Lácteos</string>
+    <string name="categoria_huevos">Huevos</string>
+    <string name="categoria_panaderia">Panadería</string>
+    <string name="categoria_bebidas">Bebidas</string>
+    <string name="categoria_despensa">Despensa</string>
+
+    <!-- Productos -->
+    <string name="nombre_producto">Nombre del producto</string>
+    <string name="categoria_producto">Categoría</string>
+    <string name="imagen_producto">Imagen del producto</string>
+    <string name="precio_ejemplo">1,50 €</string>
+    <string name="stock_producto">Stock: %1$d</string>
+    <string name="marcar_favorito">Marcar como favorito</string>
+    <string name="quitar_favorito">Quitar de favoritos</string>
+    <string name="anadir_carrito">Añadir al carrito</string>
+    <string name="aumentar_cantidad">Aumentar cantidad</string>
+    <string name="disminuir_cantidad">Disminuir cantidad</string>
+    <string name="cantidad_uno">1</string>
+    <string name="producto_anadido">Producto añadido al carrito.</string>
+    <string name="producto_no_anadido">No se pudo añadir el producto.</string>
+    <string name="sin_stock">No hay más unidades disponibles.</string>
+    <string name="favorito_anadido">Añadido a favoritos.</string>
+    <string name="favorito_eliminado">Eliminado de favoritos.</string>
+
+    <!-- Carrito -->
+    <string name="titulo_carrito">Mi carrito</string>
+    <string name="subtitulo_carrito">Revisa tus productos antes de comprar</string>
+    <string name="carrito_vacio">Tu carrito está vacío.</string>
+    <string name="imagen_eliminar_producto">Eliminar producto</string>
+    <string name="precio_unidad">0,00 € / unidad</string>
+    <string name="subtotal">Subtotal: %1$.2f €</string>
+    <string name="base_imponible">Base imponible: %1$.2f €</string>
+    <string name="iva">IVA (10%%): %1$.2f €</string>
+    <string name="total">Total: %1$.2f €</string>
+    <string name="eliminar">Eliminar</string>
+    <string name="confirmar_pedido">Confirmar pedido</string>
+    <string name="carrito_producto_eliminado">Producto eliminado del carrito.</string>
+    <string name="carrito_vacio_confirmacion">El carrito está vacío.</string>
+
+    <!-- Confirmación de pedido -->
+    <string name="titulo_confirmar_pedido">Confirmar pedido</string>
+    <string name="mensaje_confirmar_pedido">Introduce los datos para realizar tu pedido.</string>
+    <string name="nombre_cliente">Nombre del cliente</string>
+    <string name="direccion_entrega">Dirección de entrega</string>
+    <string name="notas_adicionales">Notas adicionales (opcional)</string>
+    <string name="datos_obligatorios">Introduce el nombre y la dirección.</string>
+    <string name="enviar_pedido">Enviar pedido</string>
+    <string name="enviando_pedido">Enviando pedido...</string>
+    <string name="pedido_realizado">¡Pedido realizado!</string>
+    <string name="pedido_registrado">Tu pedido se ha registrado correctamente.</string>
+    <string name="numero_pedido">Número de pedido: %1$d</string>
+    <string name="pedido_error_codigo">Error al registrar el pedido. Código: %1$d</string>
+    <string name="pedido_error_conexion">Error de conexión: %1$s</string>
+
+    <!-- Historial de pedidos -->
+    <string name="titulo_pedidos">Mis pedidos</string>
+    <string name="cargando_pedidos">Cargando pedidos...</string>
+    <string name="sin_pedidos">Todavía no tienes pedidos.</string>
+    <string name="error_historial">No se ha podido cargar el historial. Código: %1$d</string>
+    <string name="cliente">Cliente: %1$s</string>
+    <string name="pedido_numero">Pedido #%1$d</string>
+    <string name="fecha_pedido">%1$s</string>
+    <string name="numero_articulos">%1$d artículos</string>
+    <string name="ver_detalle_pedido">Pulsa para ver los detalles</string>
+    <string name="detalle_pedido">Detalle del pedido</string>
+
+    <!-- Favoritos -->
+    <string name="titulo_favoritos">Mis favoritos</string>
+    <string name="sin_favoritos">Todavía no tienes productos favoritos.</string>
+    <string name="anadir_favorito_carrito">Añadir al carrito</string>
+    <string name="eliminar_favorito">Eliminar de favoritos</string>
+
+    <!-- Conexión y permisos -->
+    <string name="permiso_red_denegado">Necesitas permitir el acceso a la red local para cargar los productos.</string>
+    <string name="error_conexion_catalogo">No se ha podido conectar con FreshMarket. Comprueba que XAMPP esté iniciado y vuelve a intentarlo.</string>
+    <string name="error_servidor_catalogo">No se han podido cargar los productos. Error del servidor: %1$d</string>
+    <string name="respuesta_vacia_catalogo">El servidor ha enviado una respuesta vacía.</string>
+    <string name="error_lista_productos">No se ha podido obtener la lista de productos.</string>
+    <string name="error_cargar_pedidos">No se han podido cargar los pedidos.</string>
+    <string name="error_generico">Ha ocurrido un error. Inténtalo de nuevo.</string>
+
+    <!-- Acciones generales -->
+    <string name="aceptar">Aceptar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="cerrar">Cerrar</string>
+    <string name="reintentar">Reintentar</string>
+
+
+
+
+
+    <string name="base_imponible_inicial">Base imponible: 0,00 €</string>
+    <string name="iva_inicial">IVA (10%): 0,00 €</string>
+    <string name="total_inicial">Total: 0,00 €</string>
+    <string name="stock_ejemplo">Stock: 10</string>
+    <string name="subtotal_inicial">Subtotal: 0,00 €</string>
+    <string name="pedido_numero_ejemplo">Pedido #1</string>
+    <string name="cliente_ejemplo">Cliente</string>
+    <string name="fecha_ejemplo">Fecha del pedido</string>
+    <string name="articulos_ejemplo">0 artículos</string>
+
+
 </resources>

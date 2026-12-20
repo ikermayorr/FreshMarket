@@ -1,5 +1,4 @@
 
-
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -29,7 +28,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Pedido #1"
+                android:text="@string/pedido_numero_ejemplo"
                 android:textSize="18sp"
                 android:textStyle="bold"
                 android:textColor="#222222"/>
@@ -38,7 +37,7 @@
                 android:id="@+id/txtTotalPedido"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="16,45 €"
+                android:text="@string/precio_ejemplo"
                 android:textSize="18sp"
                 android:textStyle="bold"
                 android:textColor="#16834A"/>
@@ -50,7 +49,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:text="Cliente: Iker"
+            android:text="@string/cliente_ejemplo"
             android:textSize="15sp"
             android:textColor="#444444"/>
 
@@ -59,7 +58,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
-            android:text="20/12/2026"
+            android:text="@string/fecha_ejemplo"
             android:textSize="13sp"
             android:textColor="#777777"/>
 
@@ -68,7 +67,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="7 artículos"
+            android:text="@string/articulos_ejemplo"
             android:textSize="14sp"
             android:textColor="#444444"/>
 
@@ -76,7 +75,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:text="Pulsa para ver los detalles"
+            android:text="@string/ver_detalle_pedido"
             android:textSize="12sp"
             android:textColor="#16834A"/>
 

@@ -2,6 +2,7 @@
 package com.freshmarket.app.model;
 
 import com.google.gson.annotations.SerializedName;
+import java.util.List;
 
 public class Pedido {
 
@@ -12,6 +13,13 @@ public class Pedido {
 
     private String direccion;
 
+    private String notas;
+
+    @SerializedName("base_imponible")
+    private double baseImponible;
+
+    private double iva;
+
     private double total;
 
     @SerializedName("fecha_pedido")
@@ -19,6 +27,9 @@ public class Pedido {
 
     @SerializedName("numero_articulos")
     private int numeroArticulos;
+
+    @SerializedName("items")
+    private List<LineaPedido> items;
 
     public Pedido(int id, String clienteNombre,
                   String direccion, double total,
@@ -44,6 +55,18 @@ public class Pedido {
         return direccion;
     }
 
+    public String getNotas() {
+        return notas;
+    }
+
+    public double getBaseImponible() {
+        return baseImponible;
+    }
+
+    public double getIva() {
+        return iva;
+    }
+
     public double getTotal() {
         return total;
     }
@@ -54,5 +77,9 @@ public class Pedido {
 
     public int getNumeroArticulos() {
         return numeroArticulos;
+    }
+
+    public List<LineaPedido> getItems() {
+        return items;
     }
 }
