@@ -27,12 +27,15 @@ import com.freshmarket.app.model.Producto;
 import com.freshmarket.app.model.ProductosResponse;
 import com.freshmarket.app.network.RetrofitClient;
 import com.freshmarket.app.ui.adapters.ProductoAdapter;
+import com.google.android.material.chip.Chip;
+import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.textfield.TextInputEditText;
 
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -47,9 +50,12 @@ public class CatalogoFragment extends Fragment {
 
     private RecyclerView rvProductos;
     private TextInputEditText edtBuscarProducto;
+    private ChipGroup chipGroupCategorias;
 
     private ProductoAdapter productoAdapter;
     private CarritoDAO carritoDAO;
+
+    private String categoriaSeleccionada = "Todas";
 
     private final List<Producto> listaProductos = new ArrayList<>();
 
@@ -63,6 +69,7 @@ public class CatalogoFragment extends Fragment {
                         if (concedido) {
                             Log.d(TAG, "Permiso de red local concedido");
                             iniciarCargaCatalogo();
+
                         } else {
                             Log.e(TAG, "Permiso de red local denegado");
 
@@ -92,6 +99,7 @@ public class CatalogoFragment extends Fragment {
 
         rvProductos = vista.findViewById(R.id.rvProductos);
         edtBuscarProducto = vista.findViewById(R.id.edtBuscarProducto);
+        chipGroupCategorias = vista.findViewById(R.id.chipGroupCategorias);
 
         carritoDAO = new CarritoDAO(requireContext());
 
@@ -108,6 +116,7 @@ public class CatalogoFragment extends Fragment {
         rvProductos.setAdapter(productoAdapter);
 
         configurarBuscador();
+        configurarFiltros(vista);
 
         comprobarPermisoRedLocal();
 
@@ -252,15 +261,12 @@ public class CatalogoFragment extends Fragment {
                     return;
                 }
 
-                Log.d(
-                        TAG,
-                        "Productos recibidos: " + recibidos.size()
-                );
+                Log.d(TAG, "Productos recibidos: " + recibidos.size());
 
                 listaProductos.clear();
                 listaProductos.addAll(recibidos);
 
-                productoAdapter.actualizarLista(listaProductos);
+                aplicarFiltros();
 
                 Log.d(TAG, "Adaptador actualizado correctamente");
 
@@ -310,33 +316,92 @@ public class CatalogoFragment extends Fragment {
                     int before,
                     int count) {
 
-                String busqueda = s.toString()
-                        .toLowerCase()
-                        .trim();
-
-                List<Producto> resultados = new ArrayList<>();
-
-                for (Producto producto : listaProductos) {
-
-                    if (producto.getNombre().toLowerCase().contains(busqueda)
-                            || producto.getCategoria().toLowerCase().contains(busqueda)) {
-
-                        resultados.add(producto);
-                    }
-                }
-
-                productoAdapter.actualizarLista(resultados);
-
-                Log.d(
-                        TAG,
-                        "Resultados de búsqueda: " + resultados.size()
-                );
+                aplicarFiltros();
             }
 
             @Override
             public void afterTextChanged(Editable s) {
             }
         });
+    }
+
+    private void configurarFiltros(View vista) {
+
+        Chip chipTodas = vista.findViewById(R.id.chipTodas);
+
+        chipTodas.setChecked(true);
+
+        chipGroupCategorias.setOnCheckedStateChangeListener(
+                (group, checkedIds) -> {
+
+                    if (checkedIds.isEmpty()) {
+                        categoriaSeleccionada = "Todas";
+
+                    } else {
+
+                        int id = checkedIds.get(0);
+
+                        if (id == R.id.chipFruta) {
+                            categoriaSeleccionada = "Fruta";
+
+                        } else if (id == R.id.chipLacteos) {
+                            categoriaSeleccionada = "Lácteos";
+
+                        } else if (id == R.id.chipHuevos) {
+                            categoriaSeleccionada = "Huevos";
+
+                        } else if (id == R.id.chipPanaderia) {
+                            categoriaSeleccionada = "Panadería";
+
+                        } else {
+                            categoriaSeleccionada = "Todas";
+                        }
+                    }
+
+                    aplicarFiltros();
+                }
+        );
+    }
+
+    private void aplicarFiltros() {
+
+        String busqueda = "";
+
+        if (edtBuscarProducto.getText() != null) {
+            busqueda = edtBuscarProducto.getText()
+                    .toString()
+                    .toLowerCase(Locale.ROOT)
+                    .trim();
+        }
+
+        List<Producto> resultados = new ArrayList<>();
+
+        for (Producto producto : listaProductos) {
+
+            String nombre = producto.getNombre() == null
+                    ? ""
+                    : producto.getNombre().toLowerCase(Locale.ROOT);
+
+            String categoria = producto.getCategoria() == null
+                    ? ""
+                    : producto.getCategoria();
+
+            boolean coincideBusqueda =
+                    nombre.contains(busqueda)
+                            || categoria.toLowerCase(Locale.ROOT).contains(busqueda);
+
+            boolean coincideCategoria =
+                    categoriaSeleccionada.equals("Todas")
+                            || categoria.equalsIgnoreCase(categoriaSeleccionada);
+
+            if (coincideBusqueda && coincideCategoria) {
+                resultados.add(producto);
+            }
+        }
+
+        productoAdapter.actualizarLista(resultados);
+
+        Log.d(TAG, "Productos visibles: " + resultados.size());
     }
 
     @Override
