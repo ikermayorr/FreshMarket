@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Locale;
 
 public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.ProductoViewHolder> {
 
@@ -41,6 +42,7 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.Produc
     @NonNull
     @Override
     public ProductoViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+
         View vista = LayoutInflater.from(context)
                 .inflate(R.layout.item_producto, parent, false);
 
@@ -55,8 +57,20 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.Produc
 
         holder.txtNombre.setText(producto.getNombre());
         holder.txtCategoria.setText(producto.getCategoria());
-        holder.txtPrecio.setText(String.format("%.2f €", producto.getPrecio()));
-        holder.txtStock.setText("Stock: " + producto.getStock());
+
+        holder.txtPrecio.setText(
+                context.getString(
+                        R.string.precio_producto,
+                        producto.getPrecio()
+                )
+        );
+
+        holder.txtStock.setText(
+                context.getString(
+                        R.string.stock_producto,
+                        producto.getStock()
+                )
+        );
 
         Glide.with(context)
                 .load(producto.getImagenUrl())
@@ -76,11 +90,24 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.Produc
         holder.btnFavorito.setOnClickListener(v -> {
 
             if (carritoDAO.esFavorito(productoId)) {
+
                 carritoDAO.eliminarFavorito(productoId);
-                Toast.makeText(context, "Eliminado de favoritos", Toast.LENGTH_SHORT).show();
+
+                Toast.makeText(
+                        context,
+                        context.getString(R.string.favorito_eliminado),
+                        Toast.LENGTH_SHORT
+                ).show();
+
             } else {
+
                 carritoDAO.agregarFavorito(producto);
-                Toast.makeText(context, "Añadido a favoritos", Toast.LENGTH_SHORT).show();
+
+                Toast.makeText(
+                        context,
+                        context.getString(R.string.favorito_anadido),
+                        Toast.LENGTH_SHORT
+                ).show();
             }
 
             actualizarIconoFavorito(holder, productoId);
@@ -94,8 +121,11 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.Produc
                     : 1;
 
             if (cantidad > 1) {
+
                 cantidad--;
+
                 cantidades.put(productoId, cantidad);
+
                 holder.txtCantidad.setText(String.valueOf(cantidad));
             }
         });
@@ -108,11 +138,20 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.Produc
                     : 1;
 
             if (cantidad < producto.getStock()) {
+
                 cantidad++;
+
                 cantidades.put(productoId, cantidad);
+
                 holder.txtCantidad.setText(String.valueOf(cantidad));
+
             } else {
-                Toast.makeText(context, "No hay más unidades disponibles", Toast.LENGTH_SHORT).show();
+
+                Toast.makeText(
+                        context,
+                        context.getString(R.string.sin_stock),
+                        Toast.LENGTH_SHORT
+                ).show();
             }
         });
 
@@ -123,38 +162,61 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.Produc
                     ? cantidades.get(productoId)
                     : 1;
 
-            boolean resultado = carritoDAO.agregarProducto(producto, cantidad);
+            boolean resultado = carritoDAO.agregarProducto(
+                    producto,
+                    cantidad
+            );
 
             if (resultado) {
 
-                Toast.makeText(context, "Producto añadido al carrito", Toast.LENGTH_SHORT).show();
+                Toast.makeText(
+                        context,
+                        context.getString(R.string.producto_anadido),
+                        Toast.LENGTH_SHORT
+                ).show();
 
                 // Actualizar contador del carrito
                 if (context instanceof MainActivity) {
+
                     ((MainActivity) context).actualizarBadgeCarrito();
                 }
 
                 cantidades.put(productoId, 1);
-                holder.txtCantidad.setText("1");
+
+                holder.txtCantidad.setText(
+                        context.getString(R.string.cantidad_uno)
+                );
 
             } else {
-                Toast.makeText(context, "No se pudo añadir el producto", Toast.LENGTH_SHORT).show();
+
+                Toast.makeText(
+                        context,
+                        context.getString(R.string.producto_no_anadido),
+                        Toast.LENGTH_SHORT
+                ).show();
             }
         });
     }
 
-    private void actualizarIconoFavorito(ProductoViewHolder holder, int productoId) {
+    private void actualizarIconoFavorito(
+            ProductoViewHolder holder,
+            int productoId) {
 
         if (carritoDAO.esFavorito(productoId)) {
+
             holder.btnFavorito.setText("❤️");
+
         } else {
+
             holder.btnFavorito.setText("🤍");
         }
     }
 
     public void actualizarLista(List<Producto> nuevosProductos) {
+
         listaProductos.clear();
         listaProductos.addAll(nuevosProductos);
+
         notifyDataSetChanged();
     }
 
@@ -166,6 +228,7 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.Produc
     static class ProductoViewHolder extends RecyclerView.ViewHolder {
 
         ImageView imgProducto;
+
         TextView txtNombre;
         TextView txtCategoria;
         TextView txtPrecio;
@@ -178,6 +241,7 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.Produc
         Button btnAgregarCarrito;
 
         public ProductoViewHolder(@NonNull View itemView) {
+
             super(itemView);
 
             imgProducto = itemView.findViewById(R.id.imgProducto);

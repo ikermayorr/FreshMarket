@@ -76,7 +76,7 @@ public class CatalogoFragment extends Fragment {
                             if (isAdded()) {
                                 Toast.makeText(
                                         requireContext(),
-                                        "Necesitas permitir el acceso a la red local para cargar los productos.",
+                                        R.string.permiso_red_denegado,
                                         Toast.LENGTH_LONG
                                 ).show();
                             }
@@ -197,8 +197,10 @@ public class CatalogoFragment extends Fragment {
 
                     Toast.makeText(
                             requireContext(),
-                            "No se han podido cargar los productos. Error del servidor: "
-                                    + response.code(),
+                            getString(
+                                    R.string.error_servidor_catalogo,
+                                    response.code()
+                            ),
                             Toast.LENGTH_LONG
                     ).show();
 
@@ -211,7 +213,7 @@ public class CatalogoFragment extends Fragment {
 
                     Toast.makeText(
                             requireContext(),
-                            "El servidor ha enviado una respuesta vacía.",
+                            R.string.respuesta_vacia_catalogo,
                             Toast.LENGTH_LONG
                     ).show();
 
@@ -227,7 +229,7 @@ public class CatalogoFragment extends Fragment {
 
                     Toast.makeText(
                             requireContext(),
-                            "No se ha podido obtener la lista de productos.",
+                            R.string.lista_productos_error,
                             Toast.LENGTH_LONG
                     ).show();
 
@@ -245,7 +247,10 @@ public class CatalogoFragment extends Fragment {
 
                 Toast.makeText(
                         requireContext(),
-                        "Catálogo actualizado: " + recibidos.size() + " productos.",
+                        getString(
+                                R.string.catalogo_actualizado,
+                                recibidos.size()
+                        ),
                         Toast.LENGTH_SHORT
                 ).show();
             }
@@ -265,7 +270,7 @@ public class CatalogoFragment extends Fragment {
 
                 Toast.makeText(
                         requireContext(),
-                        "No se ha podido conectar con FreshMarket. Comprueba que XAMPP esté iniciado y vuelve a intentarlo.",
+                        R.string.error_conexion_catalogo,
                         Toast.LENGTH_LONG
                 ).show();
             }

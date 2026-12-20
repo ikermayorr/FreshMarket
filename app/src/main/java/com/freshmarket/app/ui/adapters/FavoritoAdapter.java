@@ -51,7 +51,11 @@ public class FavoritoAdapter extends RecyclerView.Adapter<FavoritoAdapter.Favori
 
         holder.txtNombre.setText(producto.getNombre());
         holder.txtCategoria.setText(producto.getCategoria());
-        holder.txtPrecio.setText(String.format("%.2f €", producto.getPrecio()));
+
+        holder.txtPrecio.setText(context.getString(
+                R.string.precio_producto,
+                producto.getPrecio()
+        ));
 
         Glide.with(context)
                 .load(producto.getImagenUrl())
@@ -62,12 +66,12 @@ public class FavoritoAdapter extends RecyclerView.Adapter<FavoritoAdapter.Favori
         // AÑADIR AL CARRITO
         holder.btnAnadir.setOnClickListener(v -> {
 
-            boolean añadido = carritoDAO.agregarProducto(producto, 1);
+            boolean anadido = carritoDAO.agregarProducto(producto, 1);
 
-            if (añadido) {
+            if (anadido) {
 
                 Toast.makeText(context,
-                        "Producto añadido al carrito",
+                        R.string.producto_anadido,
                         Toast.LENGTH_SHORT).show();
 
                 // Actualizar contador del carrito
@@ -77,7 +81,7 @@ public class FavoritoAdapter extends RecyclerView.Adapter<FavoritoAdapter.Favori
 
             } else {
                 Toast.makeText(context,
-                        "No se pudo añadir el producto",
+                        R.string.producto_no_anadido,
                         Toast.LENGTH_SHORT).show();
             }
         });
@@ -97,7 +101,7 @@ public class FavoritoAdapter extends RecyclerView.Adapter<FavoritoAdapter.Favori
                 }
 
                 Toast.makeText(context,
-                        "Favorito eliminado",
+                        R.string.favorito_eliminado,
                         Toast.LENGTH_SHORT).show();
             }
         });

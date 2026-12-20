@@ -1,4 +1,5 @@
 
+
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -11,7 +12,7 @@
         android:id="@+id/txtTituloCatalogo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="FreshMarket"
+        android:text="@string/titulo_catalogo"
         android:textColor="#202124"
         android:textSize="28sp"
         android:textStyle="bold"
@@ -22,7 +23,7 @@
         android:id="@+id/txtSubtituloCatalogo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Todo lo que necesitas, fresco y cerca."
+        android:text="@string/subtitulo_catalogo"
         android:textColor="#757575"
         android:textSize="14sp"
         android:layout_marginTop="4dp"
@@ -34,7 +35,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
-        android:hint="Buscar productos..."
+        android:hint="@string/buscar_productos"
         app:boxBackgroundMode="outline"
         app:boxCornerRadiusTopStart="12dp"
         app:boxCornerRadiusTopEnd="12dp"
@@ -71,7 +72,7 @@
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Todas"
+                android:text="@string/categoria_todas"
                 android:checkable="true" />
 
             <com.google.android.material.chip.Chip
@@ -79,7 +80,7 @@
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Fruta"
+                android:text="@string/categoria_fruta"
                 android:checkable="true" />
 
             <com.google.android.material.chip.Chip
@@ -87,7 +88,7 @@
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Verduras"
+                android:text="@string/categoria_verduras"
                 android:checkable="true" />
 
             <com.google.android.material.chip.Chip
@@ -95,7 +96,7 @@
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Lácteos"
+                android:text="@string/categoria_lacteos"
                 android:checkable="true" />
 
             <com.google.android.material.chip.Chip
@@ -103,7 +104,7 @@
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Huevos"
+                android:text="@string/categoria_huevos"
                 android:checkable="true" />
 
             <com.google.android.material.chip.Chip
@@ -111,7 +112,7 @@
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Panadería"
+                android:text="@string/categoria_panaderia"
                 android:checkable="true" />
 
             <com.google.android.material.chip.Chip
@@ -119,7 +120,7 @@
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Bebidas"
+                android:text="@string/categoria_bebidas"
                 android:checkable="true" />
 
             <com.google.android.material.chip.Chip
@@ -127,7 +128,7 @@
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Despensa"
+                android:text="@string/categoria_despensa"
                 android:checkable="true" />
 
         </com.google.android.material.chip.ChipGroup>

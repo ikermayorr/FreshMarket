@@ -47,7 +47,9 @@ public class FavoritosFragment extends Fragment {
         rvFavoritos = view.findViewById(R.id.rvFavoritos);
         txtEstadoFavoritos = view.findViewById(R.id.txtEstadoFavoritos);
 
-        rvFavoritos.setLayoutManager(new LinearLayoutManager(requireContext()));
+        rvFavoritos.setLayoutManager(
+                new LinearLayoutManager(requireContext())
+        );
 
         carritoDAO = new CarritoDAO(requireContext());
 
@@ -60,7 +62,7 @@ public class FavoritosFragment extends Fragment {
     public void onResume() {
         super.onResume();
 
-        if (carritoDAO != null) {
+        if (carritoDAO != null && rvFavoritos != null) {
             cargarFavoritos();
         }
     }
@@ -70,10 +72,13 @@ public class FavoritosFragment extends Fragment {
         listaFavoritos = carritoDAO.obtenerFavoritos();
 
         if (listaFavoritos.isEmpty()) {
+
             rvFavoritos.setVisibility(View.GONE);
             txtEstadoFavoritos.setVisibility(View.VISIBLE);
-            txtEstadoFavoritos.setText("Todavía no tienes productos favoritos");
+            txtEstadoFavoritos.setText(R.string.sin_favoritos);
+
         } else {
+
             rvFavoritos.setVisibility(View.VISIBLE);
             txtEstadoFavoritos.setVisibility(View.GONE);
 

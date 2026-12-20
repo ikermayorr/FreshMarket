@@ -61,13 +61,17 @@ public class CarritoAdapter extends RecyclerView.Adapter<CarritoAdapter.CarritoV
 
         holder.txtNombre.setText(producto.getNombre());
 
-        holder.txtPrecio.setText(String.format(Locale.getDefault(),
-                "%.2f € / unidad", producto.getPrecio()));
+        holder.txtPrecio.setText(context.getString(
+                R.string.precio_unidad_carrito,
+                producto.getPrecio()
+        ));
 
         holder.txtCantidad.setText(String.valueOf(producto.getCantidad()));
 
-        holder.txtSubtotal.setText(String.format(Locale.getDefault(),
-                "Subtotal: %.2f €", producto.getSubtotal()));
+        holder.txtSubtotal.setText(context.getString(
+                R.string.subtotal_carrito,
+                producto.getSubtotal()
+        ));
 
         Glide.with(context)
                 .load(producto.getImagenUrl())

@@ -30,6 +30,7 @@
     <string name="categoria_producto">Categoría</string>
     <string name="imagen_producto">Imagen del producto</string>
     <string name="precio_ejemplo">1,50 €</string>
+    <string name="precio_producto">%1$.2f €</string>
     <string name="stock_producto">Stock: %1$d</string>
     <string name="marcar_favorito">Marcar como favorito</string>
     <string name="quitar_favorito">Quitar de favoritos</string>
@@ -49,7 +50,9 @@
     <string name="carrito_vacio">Tu carrito está vacío.</string>
     <string name="imagen_eliminar_producto">Eliminar producto</string>
     <string name="precio_unidad">0,00 € / unidad</string>
+    <string name="precio_unidad_carrito">%1$.2f € / unidad</string>
     <string name="subtotal">Subtotal: %1$.2f €</string>
+    <string name="subtotal_carrito">Subtotal: %1$.2f €</string>
     <string name="base_imponible">Base imponible: %1$.2f €</string>
     <string name="iva">IVA (10%%): %1$.2f €</string>
     <string name="total">Total: %1$.2f €</string>
@@ -85,6 +88,15 @@
     <string name="ver_detalle_pedido">Pulsa para ver los detalles</string>
     <string name="detalle_pedido">Detalle del pedido</string>
 
+    <!-- Detalle del historial -->
+    <string name="direccion_detalle">Dirección: %1$s</string>
+    <string name="fecha_detalle">Fecha: %1$s</string>
+    <string name="articulos_detalle">Artículos: %1$d</string>
+    <string name="productos_detalle">PRODUCTOS</string>
+    <string name="cantidad_precio_detalle">%1$d x %2$s €</string>
+    <string name="sin_productos_detalle">No hay productos disponibles.</string>
+    <string name="error_conexion_historial">Error de conexión: %1$s</string>
+
     <!-- Favoritos -->
     <string name="titulo_favoritos">Mis favoritos</string>
     <string name="sin_favoritos">Todavía no tienes productos favoritos.</string>
@@ -93,10 +105,11 @@
 
     <!-- Conexión y permisos -->
     <string name="permiso_red_denegado">Necesitas permitir el acceso a la red local para cargar los productos.</string>
-    <string name="error_conexion_catalogo">No se ha podido conectar con FreshMarket. Comprueba que XAMPP esté iniciado y vuelve a intentarlo.</string>
     <string name="error_servidor_catalogo">No se han podido cargar los productos. Error del servidor: %1$d</string>
     <string name="respuesta_vacia_catalogo">El servidor ha enviado una respuesta vacía.</string>
+    <string name="lista_productos_error">No se ha podido obtener la lista de productos.</string>
     <string name="error_lista_productos">No se ha podido obtener la lista de productos.</string>
+    <string name="error_conexion_catalogo">No se ha podido conectar con FreshMarket. Comprueba que XAMPP esté iniciado y vuelve a intentarlo.</string>
     <string name="error_cargar_pedidos">No se han podido cargar los pedidos.</string>
     <string name="error_generico">Ha ocurrido un error. Inténtalo de nuevo.</string>
 
@@ -106,10 +119,7 @@
     <string name="cerrar">Cerrar</string>
     <string name="reintentar">Reintentar</string>
 
-
-
-
-
+    <!-- Valores iniciales y ejemplos -->
     <string name="base_imponible_inicial">Base imponible: 0,00 €</string>
     <string name="iva_inicial">IVA (10%): 0,00 €</string>
     <string name="total_inicial">Total: 0,00 €</string>
@@ -119,6 +129,6 @@
     <string name="cliente_ejemplo">Cliente</string>
     <string name="fecha_ejemplo">Fecha del pedido</string>
     <string name="articulos_ejemplo">0 artículos</string>
-
+    <string name="subtotal_linea_detalle"> = %1$.2f €</string>
 
 </resources>

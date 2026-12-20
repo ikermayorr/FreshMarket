@@ -14,7 +14,6 @@ import com.freshmarket.app.model.Pedido;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 public class PedidoAdapter extends RecyclerView.Adapter<PedidoAdapter.PedidoViewHolder> {
 
@@ -42,7 +41,6 @@ public class PedidoAdapter extends RecyclerView.Adapter<PedidoAdapter.PedidoView
     @NonNull
     @Override
     public PedidoViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-
         View vista = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.item_pedido, parent, false);
 
@@ -51,22 +49,30 @@ public class PedidoAdapter extends RecyclerView.Adapter<PedidoAdapter.PedidoView
 
     @Override
     public void onBindViewHolder(@NonNull PedidoViewHolder holder, int position) {
-
         Pedido pedido = pedidos.get(position);
 
-        holder.txtId.setText("Pedido #" + pedido.getId());
+        holder.txtId.setText(holder.itemView.getContext().getString(
+                R.string.pedido_numero,
+                pedido.getId()
+        ));
 
-        holder.txtCliente.setText("Cliente: " + pedido.getClienteNombre());
+        holder.txtCliente.setText(holder.itemView.getContext().getString(
+                R.string.cliente,
+                pedido.getClienteNombre()
+        ));
 
-        holder.txtFecha.setText(pedido.getFechaPedido());
+        holder.txtFecha.setText(holder.itemView.getContext().getString(
+                R.string.fecha_pedido,
+                pedido.getFechaPedido()
+        ));
 
-        holder.txtArticulos.setText(
-                pedido.getNumeroArticulos() + " artículos"
-        );
+        holder.txtArticulos.setText(holder.itemView.getContext().getString(
+                R.string.numero_articulos,
+                pedido.getNumeroArticulos()
+        ));
 
-        holder.txtTotal.setText(String.format(
-                Locale.getDefault(),
-                "%.2f €",
+        holder.txtTotal.setText(holder.itemView.getContext().getString(
+                R.string.precio_producto,
                 pedido.getTotal()
         ));
 

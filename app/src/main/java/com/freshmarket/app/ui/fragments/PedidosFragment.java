@@ -53,9 +53,13 @@ public class PedidosFragment extends Fragment {
         progressPedidos = vista.findViewById(R.id.progressPedidos);
         txtEstadoPedidos = vista.findViewById(R.id.txtEstadoPedidos);
 
-        rvPedidos.setLayoutManager(new LinearLayoutManager(requireContext()));
+        rvPedidos.setLayoutManager(
+                new LinearLayoutManager(requireContext())
+        );
 
-        pedidoAdapter = new PedidoAdapter(this::mostrarDetallePedido);
+        pedidoAdapter = new PedidoAdapter(
+                this::mostrarDetallePedido
+        );
 
         rvPedidos.setAdapter(pedidoAdapter);
 
@@ -71,71 +75,114 @@ public class PedidosFragment extends Fragment {
 
         ApiService apiService = RetrofitClient.getApiService();
 
-        apiService.obtenerPedidos().enqueue(new Callback<PedidosResponse>() {
+        apiService.obtenerPedidos().enqueue(
+                new Callback<PedidosResponse>() {
 
-            @Override
-            public void onResponse(Call<PedidosResponse> call,
-                                   Response<PedidosResponse> response) {
+                    @Override
+                    public void onResponse(
+                            Call<PedidosResponse> call,
+                            Response<PedidosResponse> response) {
 
-                if (!isAdded()) return;
+                        if (!isAdded()) return;
 
-                progressPedidos.setVisibility(View.GONE);
+                        progressPedidos.setVisibility(View.GONE);
 
-                if (response.isSuccessful() && response.body() != null) {
+                        if (response.isSuccessful()
+                                && response.body() != null) {
 
-                    List<Pedido> pedidos = response.body().getPedidos();
+                            List<Pedido> pedidos =
+                                    response.body().getPedidos();
 
-                    if (pedidos == null || pedidos.isEmpty()) {
-                        txtEstadoPedidos.setText("Todavía no tienes pedidos.");
-                        txtEstadoPedidos.setVisibility(View.VISIBLE);
-                    } else {
-                        pedidoAdapter.actualizarLista(pedidos);
+                            if (pedidos == null || pedidos.isEmpty()) {
+
+                                txtEstadoPedidos.setText(
+                                        getString(R.string.sin_pedidos)
+                                );
+
+                                txtEstadoPedidos.setVisibility(View.VISIBLE);
+
+                            } else {
+
+                                pedidoAdapter.actualizarLista(pedidos);
+                            }
+
+                        } else {
+
+                            txtEstadoPedidos.setText(
+                                    getString(
+                                            R.string.error_historial,
+                                            response.code()
+                                    )
+                            );
+
+                            txtEstadoPedidos.setVisibility(View.VISIBLE);
+                        }
                     }
 
-                } else {
-                    txtEstadoPedidos.setText(
-                            "No se ha podido cargar el historial. Código: "
-                                    + response.code()
-                    );
-                    txtEstadoPedidos.setVisibility(View.VISIBLE);
-                }
-            }
+                    @Override
+                    public void onFailure(
+                            Call<PedidosResponse> call,
+                            Throwable t) {
 
-            @Override
-            public void onFailure(Call<PedidosResponse> call, Throwable t) {
+                        if (!isAdded()) return;
 
-                if (!isAdded()) return;
+                        progressPedidos.setVisibility(View.GONE);
 
-                progressPedidos.setVisibility(View.GONE);
+                        txtEstadoPedidos.setText(
+                                getString(
+                                        R.string.error_conexion_historial,
+                                        t.getMessage()
+                                )
+                        );
 
-                txtEstadoPedidos.setText(
-                        "Error de conexión: " + t.getMessage()
-                );
-
-                txtEstadoPedidos.setVisibility(View.VISIBLE);
-            }
-        });
+                        txtEstadoPedidos.setVisibility(View.VISIBLE);
+                    }
+                });
     }
 
     private void mostrarDetallePedido(Pedido pedido) {
 
         StringBuilder detalle = new StringBuilder();
 
-        detalle.append("Pedido #").append(pedido.getId());
+        detalle.append(
+                getString(R.string.pedido_numero, pedido.getId())
+        );
 
-        detalle.append("\nCliente: ")
-                .append(pedido.getClienteNombre());
+        detalle.append("\n")
+                .append(
+                        getString(
+                                R.string.cliente,
+                                pedido.getClienteNombre()
+                        )
+                );
 
-        detalle.append("\nDirección: ")
-                .append(pedido.getDireccion());
+        detalle.append("\n")
+                .append(
+                        getString(
+                                R.string.direccion_detalle,
+                                pedido.getDireccion()
+                        )
+                );
 
-        detalle.append("\nFecha: ")
-                .append(pedido.getFechaPedido());
+        detalle.append("\n")
+                .append(
+                        getString(
+                                R.string.fecha_detalle,
+                                pedido.getFechaPedido()
+                        )
+                );
 
-        detalle.append("\nArtículos: ")
-                .append(pedido.getNumeroArticulos());
+        detalle.append("\n")
+                .append(
+                        getString(
+                                R.string.articulos_detalle,
+                                pedido.getNumeroArticulos()
+                        )
+                );
 
-        detalle.append("\n\nPRODUCTOS\n");
+        detalle.append("\n\n")
+                .append(getString(R.string.productos_detalle))
+                .append("\n");
 
         List<LineaPedido> items = pedido.getItems();
 
@@ -147,55 +194,67 @@ public class PedidosFragment extends Fragment {
                         .append(item.getNombreProducto());
 
                 detalle.append("\n")
-                        .append(item.getCantidad())
-                        .append(" x ")
-                        .append(String.format(
-                                Locale.getDefault(),
-                                "%.2f €",
-                                item.getPrecioUnitario()
-                        ));
+                        .append(
+                                getString(
+                                        R.string.cantidad_precio_detalle,
+                                        item.getCantidad(),
+                                        String.format(
+                                                Locale.getDefault(),
+                                                "%.2f",
+                                                item.getPrecioUnitario()
+                                        )
+                                )
+                        );
 
-                detalle.append(" = ")
-                        .append(String.format(
-                                Locale.getDefault(),
-                                "%.2f €",
+                detalle.append(
+                        getString(
+                                R.string.subtotal_linea_detalle,
                                 item.getSubtotal()
-                        ));
+                        )
+                );
 
                 detalle.append("\n");
             }
 
         } else {
-            detalle.append("\nNo hay productos disponibles.");
+
+            detalle.append("\n")
+                    .append(getString(R.string.sin_productos_detalle));
         }
 
         detalle.append("\n--------------------------");
 
-        detalle.append("\nBase imponible: ")
-                .append(String.format(
-                        Locale.getDefault(),
-                        "%.2f €",
-                        pedido.getBaseImponible()
-                ));
+        detalle.append("\n")
+                .append(
+                        getString(
+                                R.string.base_imponible,
+                                pedido.getBaseImponible()
+                        )
+                );
 
-        detalle.append("\nIVA (10%): ")
-                .append(String.format(
-                        Locale.getDefault(),
-                        "%.2f €",
-                        pedido.getIva()
-                ));
+        detalle.append("\n")
+                .append(
+                        getString(
+                                R.string.iva,
+                                pedido.getIva()
+                        )
+                );
 
-        detalle.append("\n\nTOTAL: ")
-                .append(String.format(
-                        Locale.getDefault(),
-                        "%.2f €",
-                        pedido.getTotal()
-                ));
+        detalle.append("\n\n")
+                .append(
+                        getString(
+                                R.string.total,
+                                pedido.getTotal()
+                        )
+                );
 
         new AlertDialog.Builder(requireContext())
-                .setTitle("Detalle del pedido")
+                .setTitle(getString(R.string.detalle_pedido))
                 .setMessage(detalle.toString())
-                .setPositiveButton("Cerrar", null)
+                .setPositiveButton(
+                        getString(R.string.cerrar),
+                        null
+                )
                 .show();
     }
 }
